@@ -1,0 +1,103 @@
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../../auth/AuthContext";
+
+export const Heros = () => {
+  const navigate = useNavigate();
+  const { isAuthenticated, login } = useAuth();
+
+  const handleClick = () => {
+    if (isAuthenticated) {
+      navigate("/messages");
+    } else {
+      login();
+    }
+  };
+  return (
+    <>
+      <div className="d-none d-lg-block">
+        <div className="row g-0 mt-5">
+          <div className="col-6 ">
+            <div className="col-image-left"></div>
+          </div>
+          <div className="col-5 container d-flex justify-content-center align-items-center">
+            <div>
+              <h1>What have you been reading?</h1>
+              <p className="lead">
+                The library team would love to know what you have been reading.
+                Whether it is to learn a new skill or grow within one, we will
+                be able to provide the top content for you!
+              </p>
+              <button
+                className="btn main-color btn-lg text-white"
+                onClick={handleClick}
+              >
+                {isAuthenticated
+                  ? "Library Services"
+                  : "sign in to send a message"}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div className="row g-0">
+          <div
+            className="col-4  container d-flex
+                        justify-content-center align-items-center"
+          >
+            <div className="m-2">
+              <h1>Our collection</h1>
+              <h1> is always changing!</h1>
+              <p className="lead">
+                Try to check in daily as our collection is always changing! We
+                work nonstop to provide the most accurate book selection
+                possible for our Luv 2 Read students! We are diligent about our
+                book selection and our books are always going to be our top
+                priority.
+              </p>
+            </div>
+          </div>
+          <div className="col-sm-6 col-md-6">
+            <div className="col-image-right"></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Heros */}
+      <div className="d-lg-none">
+        <div className="container">
+          <div className="m-2">
+            <div className="col-image-left"></div>
+            <div className="mt-2">
+              <h1>What have you been reading?</h1>
+              <p className="lead">
+                The library team would love to know what you have been reading.
+                Whether it is to learn a new skill or grow within one, we will
+                be able to provide the top content for you!
+              </p>
+              <button
+                className="btn main-color btn-lg text-white"
+                onClick={handleClick}
+              >
+                {isAuthenticated
+                  ? "Library Services"
+                  : "sign in to send a message"}
+              </button>
+            </div>
+          </div>
+          <div className="m-2">
+            <div className="col-image-right"></div>
+            <div className="mt-2">
+              <h1>Our collection is always changing!</h1>
+              <p className="lead">
+                Try to check in daily as our collection is always changing! We
+                work nonstop to provide the most accurate book selection
+                possible for our Luv 2 Read students! We are diligent about our
+                book selection and our books are always going to be our top
+                priority.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
